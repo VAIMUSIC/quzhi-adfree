@@ -1,5 +1,13 @@
 # 更新日志
 
+## v1.4
+
+- 包名从 `com.dshgo.zqxyadfree` 改为 `io.github.vaimusic.zqxyadfree`，以满足
+  LSPosed 官方模块仓库（Xposed-Modules-Repo）对应用 ID 的要求；上下架用同一份代码
+- 功能与 v1.3 相同
+- 注意：包名变了等于换了一个模块，从 v1.3 升级需要先卸载旧模块，再安装 v1.4，
+  并在 LSPosed 管理器里重新启用、重新勾选作用域「趣智校园」
+
 ## v1.3
 
 - 新增桌面启动入口（LAUNCHER Activity）：在桌面/应用抽屉中显示「趣智去广告」

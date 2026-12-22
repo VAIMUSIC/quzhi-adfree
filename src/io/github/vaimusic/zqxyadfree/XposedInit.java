@@ -1,4 +1,4 @@
-package com.dshgo.zqxyadfree;
+package io.github.vaimusic.zqxyadfree;
 
 import android.app.Activity;
 import android.os.Handler;

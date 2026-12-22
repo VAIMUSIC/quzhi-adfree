@@ -41,6 +41,9 @@ hook 的目标类是 R8 混淆后的名字（见下文）。**App 更新后类�
 3. 打开 **LSPosed 管理器 → 模块 → 趣智去广告**，启用它并把作用域勾选为「趣智校园」。
 4. 强行停止并重新打开趣智校园。
 
+> 从 v1.3 及更早版本升级：v1.4 起包名改为 `io.github.vaimusic.zqxyadfree`，
+> 需要先卸载旧的 `com.dshgo.zqxyadfree`，再安装新包并重新启用、重新勾选作用域。
+
 装好后桌面会出现「趣智去广告」图标：里面可以看已拦截的广告位、启用步骤，以及
 「打开 LSPosed 管理器」/「打开趣智校园」两个按钮。
 
@@ -102,7 +105,7 @@ R8_JAR=/path/to/r8.jar \
 ├── docs/icon.png
 ├── libs/                       # 放 Xposed API jar（不提交）
 ├── res/                        # 图标、布局、文案资源
-└── src/com/dshgo/zqxyadfree/
+└── src/io/github/vaimusic/zqxyadfree/
     ├── XposedInit.java         # hook 逻辑
     └── MainActivity.java       # 模块界面
 ```
