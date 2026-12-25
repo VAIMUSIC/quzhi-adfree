@@ -29,7 +29,7 @@
 
 | App | 包名 | 版本 | 状态 |
 | --- | --- | --- | --- |
-| 趣智校园 | `com.klcxkj.zqxy` | 6.5.31 | ✅ 已验证 |
+| 趣智校园 | `com.klcxkj.zqxy` | 6.5.32 / 6.5.31 | ✅ 已验证 |
 
 hook 的目标类是 R8 混淆后的名字（见下文）。**App 更新后类名/开关可能变化，模块会失效或需要重新适配**；
 其它版本未验证。
@@ -49,6 +49,10 @@ hook 的目标类是 R8 混淆后的名字（见下文）。**App 更新后类�
 
 ## 原理
 
+> 6.5.32 起目标 App 新增了章鱼广告（Octopus，`com.octopus.ad.AdActivity`），并把 TopOn 包装类改名/加固。
+> v1.5 改为不依赖 `em.h` 是否存在：即使旧类找不到，也会在 Activity 层面直接结束广告 SDK 页面、按资源 ID
+> 隐藏首页新广告位，并扫描视图树隐藏广告 SDK 控件。
+
 模块运行在趣智校园进程内，在 Application / Activity 创建时找到目标 ClassLoader 并安装 hook：
 
 | 目标（混淆名） | 处理 |
@@ -63,6 +67,16 @@ hook 的目标类是 R8 混淆后的名字（见下文）。**App 更新后类�
 
 > 这些类名/方法名来自对 6.5.31 版安装包的分析，仅用于说明适配点。模块通过反射按名称定位，
 > 只用到了名称与调用约定，没有复制 App 的代码。
+
+### v1.5 通用层
+
+| 策略 | 处理 |
+| --- | --- |
+| 广告 Activity | Activity `onCreate` / `onResume` 命中 `com.octopus.ad.`、`com.anythink.`、`com.bytedance.sdk.openadsdk.`、`com.qq.e.`、`com.kwad.` 等广告 SDK 命名空间时，立即 `setResult(CANCELED)` + `finish()` |
+| 首页新广告位 | 6.5.32 的资源 ID：`home_banner_view`、`home_banner_iv`、`home_adv_channel_vp`、`home_adv_coin_layout`、`home_hz_container_layout`、`home_title_jt_adv_iv` 等全部隐藏 |
+| 其它页广告 | 公寓洗澡页 `yf_text_link_adv_layout`、饮水/充电/设备页、我的/钱包/客服标题栏、聚推/天目/原生广告外框 |
+| 广告控件兜底 | 遍历界面视图树，广告 SDK 命名空间下的控件直接 `GONE` |
+| 广告刷新兜底 | MainActivity 运行期间每 1 秒扫描一次；`View.setVisibility(VISIBLE)` 命中广告 id 时直接改为 `GONE`，防止首页数据回来后广告重新显示 |
 
 ## 构建
 

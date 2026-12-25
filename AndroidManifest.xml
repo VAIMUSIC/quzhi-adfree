@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.vaimusic.zqxyadfree" android:versionCode="5" android:versionName="1.4">
+    package="io.github.vaimusic.zqxyadfree" android:versionCode="8" android:versionName="1.7">
   <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
   <application android:allowBackup="false" android:icon="@mipmap/ic_launcher"
       android:label="@string/app_name"
@@ -12,7 +12,7 @@
       </intent-filter>
     </activity>
     <meta-data android:name="xposedmodule" android:value="true"/>
-    <meta-data android:name="xposeddescription" android:value="趣智校园去广告：开屏/插屏/信息流/横幅/任务广告/浮窗全拦"/>
+    <meta-data android:name="xposeddescription" android:value="趣智校园去广告：开屏/插屏/章鱼广告/信息流/横幅/任务广告全拦"/>
     <meta-data android:name="xposedminversion" android:value="82"/>
   </application>
 </manifest>
